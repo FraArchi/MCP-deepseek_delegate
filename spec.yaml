@@ -1,0 +1,240 @@
+name: deepseek
+description: Discovered API spec for fe-static-deepseek
+version: 0.1.0
+base_url: https://chat.deepseek.com
+spec_source: sniffed
+auth:
+    type: bearer_token
+    header: Authorization
+    env_vars: [DEEPSEEK_USER_TOKEN]
+config:
+    format: toml
+    path: ~/.config/deepseek-pp-cli/config.toml
+resources:
+    chat:
+        description: Operations on completion
+        endpoints:
+            create_completion:
+                method: POST
+                path: /api/v0/chat/completion
+                description: POST /api/v0/chat/completion
+                params: []
+                body:
+                    - name: chat_session_id
+                      type: string
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                      format: uuid
+                    - name: model_type
+                      type: string
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: preempt
+                      type: boolean
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: prompt
+                      type: string
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: ref_file_ids
+                      type: array
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: search_enabled
+                      type: boolean
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: thinking_enabled
+                      type: boolean
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                response:
+                    type: object
+                    item: completion
+                pagination: null
+            create_create_pow_challenge:
+                method: POST
+                path: /api/v0/chat/create_pow_challenge
+                description: POST /api/v0/chat/create_pow_challenge
+                no_auth: true
+                params:
+                    - name: code
+                      type: integer
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: data
+                      type: object
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields:
+                        - name: biz_code
+                          type: integer
+                          required: true
+                          positional: false
+                          default: null
+                          description: ""
+                          fields: []
+                        - name: biz_data
+                          type: object
+                          required: true
+                          positional: false
+                          default: null
+                          description: ""
+                          fields:
+                            - name: challenge
+                              type: object
+                              required: true
+                              positional: false
+                              default: null
+                              description: ""
+                              fields: []
+                        - name: biz_msg
+                          type: string
+                          required: true
+                          positional: false
+                          default: null
+                          description: ""
+                          fields: []
+                    - name: msg
+                      type: string
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                body:
+                    - name: target_path
+                      type: string
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                response:
+                    type: object
+                    item: create_pow_challenge
+                pagination: null
+    chat_session:
+        description: Operations on create
+        endpoints:
+            create_create:
+                method: POST
+                path: /api/v0/chat_session/create
+                description: POST /api/v0/chat_session/create
+                params:
+                    - name: code
+                      type: integer
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: data
+                      type: object
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields:
+                        - name: biz_code
+                          type: integer
+                          required: true
+                          positional: false
+                          default: null
+                          description: ""
+                          fields: []
+                        - name: biz_data
+                          type: object
+                          required: true
+                          positional: false
+                          default: null
+                          description: ""
+                          fields:
+                            - name: chat_session
+                              type: object
+                              required: true
+                              positional: false
+                              default: null
+                              description: ""
+                              fields: []
+                            - name: ttl_seconds
+                              type: integer
+                              required: true
+                              positional: false
+                              default: null
+                              description: ""
+                              fields: []
+                        - name: biz_msg
+                          type: string
+                          required: true
+                          positional: false
+                          default: null
+                          description: ""
+                          fields: []
+                    - name: msg
+                      type: string
+                      required: true
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                body: []
+                response:
+                    type: object
+                    item: create
+                pagination: null
+    settings_client:
+        description: Operations on settings
+        endpoints:
+            list_settings:
+                method: GET
+                path: /api/v0/client/settings
+                description: GET /api/v0/client/settings
+                no_auth: true
+                params:
+                    - name: did
+                      type: string
+                      required: false
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                    - name: scope
+                      type: string
+                      required: false
+                      positional: false
+                      default: null
+                      description: ""
+                      fields: []
+                body: []
+                response:
+                    type: object
+                    item: settings
+                pagination: null

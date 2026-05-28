@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "deepseek-pp-mcp",
+  "display_name": "Deepseek",
+  "version": "4.8.0",
+  "description": "Deepseek API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/deepseek-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/deepseek-pp-mcp",
+      "args": [],
+      "env": {
+        "DEEPSEEK_USER_TOKEN": "${user_config.deepseek_user_token}"
+      }
+    }
+  },
+  "user_config": {
+    "deepseek_user_token": {
+      "type": "string",
+      "title": "DEEPSEEK_USER_TOKEN",
+      "description": "Sets DEEPSEEK_USER_TOKEN for the Deepseek MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

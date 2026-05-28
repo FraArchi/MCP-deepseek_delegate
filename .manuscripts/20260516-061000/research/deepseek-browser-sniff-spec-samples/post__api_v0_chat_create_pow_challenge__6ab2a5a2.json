@@ -1,0 +1,72 @@
+{
+  "endpoint": "POST /api/v0/chat/create_pow_challenge",
+  "method": "POST",
+  "raw_url": "https://chat.deepseek.com/api/v0/chat/create_pow_challenge",
+  "status": 200,
+  "request_headers": {
+    ":authority": "chat.deepseek.com",
+    ":method": "POST",
+    ":path": "/api/v0/chat/create_pow_challenge",
+    ":scheme": "https",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "it-IT,it;q=0.9",
+    "content-length": "41",
+    "content-type": "application/json",
+    "origin": "https://chat.deepseek.com",
+    "priority": "u=1, i",
+    "referer": "https://chat.deepseek.com/a/chat/s/c8ab1400-487a-41db-b560-67921af78b23",
+    "sec-ch-ua": "\"Brave\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "sec-gpc": "1",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+    "x-app-version": "2.0.0",
+    "x-client-locale": "it",
+    "x-client-platform": "web",
+    "x-client-timezone-offset": "7200",
+    "x-client-version": "2.0.0"
+  },
+  "request_body": {
+    "target_path": "/api/v0/chat/completion"
+  },
+  "response_headers": {
+    "access-control-allow-credentials": "true",
+    "content-length": "406",
+    "content-type": "application/json",
+    "date": "Sat, 16 May 2026 15:18:29 GMT",
+    "server": "elb",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "via": "1.1 624f74e9963e5af5583cae51cc053b5a.cloudfront.net (CloudFront)",
+    "x-amz-cf-id": "mGhXY3_5fPV7E_pYFHcj7Tc3uF18zOUhE1qV2lh5yTmlj9jakZ2E2w==",
+    "x-amz-cf-pop": "FCO50-P6",
+    "x-cache": "Miss from cloudfront",
+    "x-content-type-options": "nosniff",
+    "x-ds-served-by": "chat",
+    "x-ds-trace-id": "f5caeaa5f92299d212652b422b9e7054"
+  },
+  "response_body": {
+    "code": 0,
+    "data": {
+      "biz_code": 0,
+      "biz_data": {
+        "challenge": {
+          "algorithm": "DeepSeekHashV1",
+          "challenge": "ff25473487ba99ee5e6c56d2022f59aabd03569c288adb4dd7fd0f69a6ffb5c9",
+          "difficulty": 144000,
+          "expire_after": 300000,
+          "expire_at": 1778945009827,
+          "salt": "012fe4de3dd23ccbaeb6",
+          "signature": "08a9a2979f302860d8d086ac4f4446870984eb322573fb3a4ff6b8b58d6ef374",
+          "target_path": "/api/v0/chat/completion"
+        }
+      },
+      "biz_msg": ""
+    },
+    "msg": ""
+  },
+  "response_body_known": true
+}

@@ -1,0 +1,51 @@
+version: 2
+project_name: deepseek-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: deepseek-pp-cli
+    main: ./cmd/deepseek-pp-cli
+    binary: deepseek-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X deepseek-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: deepseek-pp-mcp
+    main: ./cmd/deepseek-pp-mcp
+    binary: deepseek-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: deepseek-pp-cli
+    repository:
+      owner: fraarchi
+      name: homebrew-tap
+    homepage: "https://github.com/fraarchi/deepseek-pp-cli"
+    description: "The full power of DeepSeek V3/R1 reasoning from the web interface, wrapped in a scriptable CLI."
+    install: |
+      bin.install "deepseek-pp-cli"
+      bin.install "deepseek-pp-mcp"

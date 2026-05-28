@@ -1,0 +1,15 @@
+# Binaries and build artifacts
+deepseek-pp-cli
+build/
+dist/
+bin/
+
+# Go temporary/test files
+*.test
+*.out
+*.prof
+
+# System / IDE files
+.DS_Store
+.vscode/
+.idea/

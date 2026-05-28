@@ -1,0 +1,30 @@
+{
+  "version": "1",
+  "summary": {
+    "target_url": "https://chat.deepseek.com/",
+    "entry_count": 1,
+    "api_entry_count": 1,
+    "noise_entry_count": 0,
+    "host_distribution": {
+      "chat.deepseek.com": 1
+    },
+    "time_start": "2026-05-16T15:17:28.048Z",
+    "time_end": "2026-05-16T15:19:03.196Z"
+  },
+  "reachability": {
+    "mode": "browser_clearance_http",
+    "confidence": 0.9,
+    "reasons": ["AWS WAF marker"],
+    "evidence": []
+  },
+  "protocols": [],
+  "auth": {},
+  "protections": [],
+  "endpoint_clusters": [],
+  "request_sequences": [],
+  "candidate_commands": [],
+  "generation_hints": [
+    "requires_protected_client"
+  ],
+  "warnings": []
+}

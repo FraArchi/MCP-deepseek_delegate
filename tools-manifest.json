@@ -1,0 +1,154 @@
+{
+  "api_name": "deepseek",
+  "base_url": "https://chat.deepseek.com",
+  "description": "Discovered API spec for fe-static-deepseek",
+  "mcp_ready": "full",
+  "http_transport": "browser-chrome",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "DEEPSEEK_USER_TOKEN"
+    ],
+    "env_var_specs": [
+      {
+        "name": "DEEPSEEK_USER_TOKEN",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "chat_create_completion",
+      "description": "POST /api/v0/chat/completion. Required: chat_session_id, model_type, preempt, prompt, ref_file_ids, search_enabled, thinking_enabled. Returns the new completion.",
+      "method": "POST",
+      "path": "/api/v0/chat/completion",
+      "params": [
+        {
+          "name": "chat_session_id",
+          "type": "string",
+          "location": "body",
+          "required": true
+        },
+        {
+          "name": "model_type",
+          "type": "string",
+          "location": "body",
+          "required": true
+        },
+        {
+          "name": "preempt",
+          "type": "boolean",
+          "location": "body",
+          "required": true
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "location": "body",
+          "required": true
+        },
+        {
+          "name": "ref_file_ids",
+          "type": "array",
+          "location": "body",
+          "required": true
+        },
+        {
+          "name": "search_enabled",
+          "type": "boolean",
+          "location": "body",
+          "required": true
+        },
+        {
+          "name": "thinking_enabled",
+          "type": "boolean",
+          "location": "body",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "chat_create_create_pow_challenge",
+      "description": "POST /api/v0/chat/create_pow_challenge. Required: code, data, msg, target_path. Returns the new create_pow_challenge.",
+      "method": "POST",
+      "path": "/api/v0/chat/create_pow_challenge",
+      "no_auth": true,
+      "params": [
+        {
+          "name": "code",
+          "type": "integer",
+          "location": "query",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "object",
+          "location": "query",
+          "required": true
+        },
+        {
+          "name": "msg",
+          "type": "string",
+          "location": "query",
+          "required": true
+        },
+        {
+          "name": "target_path",
+          "type": "string",
+          "location": "body",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "chat_session_create_create",
+      "description": "POST /api/v0/chat_session/create. Required: code, data, msg. Returns the new create.",
+      "method": "POST",
+      "path": "/api/v0/chat_session/create",
+      "params": [
+        {
+          "name": "code",
+          "type": "integer",
+          "location": "query",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "object",
+          "location": "query",
+          "required": true
+        },
+        {
+          "name": "msg",
+          "type": "string",
+          "location": "query",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "settings_client_list_settings",
+      "description": "GET /api/v0/client/settings. Optional: did, scope. Returns the settings.",
+      "method": "GET",
+      "path": "/api/v0/client/settings",
+      "no_auth": true,
+      "params": [
+        {
+          "name": "did",
+          "type": "string",
+          "location": "query"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "location": "query"
+        }
+      ]
+    }
+  ]
+}

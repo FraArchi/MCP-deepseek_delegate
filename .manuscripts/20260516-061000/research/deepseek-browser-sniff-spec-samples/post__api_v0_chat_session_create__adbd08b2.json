@@ -1,0 +1,74 @@
+{
+  "endpoint": "POST /api/v0/chat_session/create",
+  "method": "POST",
+  "raw_url": "https://chat.deepseek.com/api/v0/chat_session/create",
+  "status": 200,
+  "request_headers": {
+    ":authority": "chat.deepseek.com",
+    ":method": "POST",
+    ":path": "/api/v0/chat_session/create",
+    ":scheme": "https",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "it-IT,it;q=0.9",
+    "content-length": "2",
+    "content-type": "application/json",
+    "origin": "https://chat.deepseek.com",
+    "priority": "u=1, i",
+    "referer": "https://chat.deepseek.com/a/chat/s/c8ab1400-487a-41db-b560-67921af78b23",
+    "sec-ch-ua": "\"Brave\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Linux\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "sec-gpc": "1",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+    "x-app-version": "2.0.0",
+    "x-client-locale": "it",
+    "x-client-platform": "web",
+    "x-client-timezone-offset": "7200",
+    "x-client-version": "2.0.0"
+  },
+  "request_body": {},
+  "response_headers": {
+    "access-control-allow-credentials": "true",
+    "content-length": "348",
+    "content-type": "application/json",
+    "date": "Sat, 16 May 2026 15:18:02 GMT",
+    "server": "elb",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "via": "1.1 624f74e9963e5af5583cae51cc053b5a.cloudfront.net (CloudFront)",
+    "x-amz-cf-id": "s6DqzrwrIBQvtdDOfJFoPMNpVJTnfRvEPG3M_YQVZ2KUE-41U1Mi4A==",
+    "x-amz-cf-pop": "FCO50-P6",
+    "x-cache": "Miss from cloudfront",
+    "x-content-type-options": "nosniff",
+    "x-ds-served-by": "chat",
+    "x-ds-trace-id": "4f33e474bcf7dab5785cf32aa65dd290"
+  },
+  "response_body": {
+    "code": 0,
+    "data": {
+      "biz_code": 0,
+      "biz_data": {
+        "chat_session": {
+          "agent": "chat",
+          "current_message_id": null,
+          "id": "c515e556-bfb0-4e0f-8103-c26fede686bc",
+          "inserted_at": 1778944682.932,
+          "model_type": "default",
+          "pinned": false,
+          "seq_id": 201107882,
+          "title": null,
+          "title_type": "WIP",
+          "updated_at": 1778944682.932,
+          "version": 0
+        },
+        "ttl_seconds": 259200
+      },
+      "biz_msg": ""
+    },
+    "msg": ""
+  },
+  "response_body_known": true
+}
