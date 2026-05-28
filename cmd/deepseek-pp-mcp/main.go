@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 
+	"deepseek-pp-cli/internal/cli"
 	mcptools "deepseek-pp-cli/internal/mcp"
 	"github.com/mark3labs/mcp-go/server"
 )
@@ -18,7 +19,7 @@ func main() {
 		server.WithToolCapabilities(false),
 	)
 
-	mcptools.RegisterTools(s)
+	mcptools.RegisterTools(s, cli.RootCmd())
 
 	if err := server.ServeStdio(s); err != nil {
 		fmt.Fprintf(os.Stderr, "MCP server error: %v\n", err)

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"regexp"
 	"strings"
 	"time"
 
@@ -57,49 +56,31 @@ func (l *AgentLoop) Run(ctx context.Context, goal string) (string, error) {
 		l.ParentMsgID = resp.MessageID
 		content := resp.Content
 
-		// Clean Thinking
-		if idx := strings.Index(content, "</think>"); idx != -1 {
-			content = content[idx+8:]
+		// Robust Parsing
+		actionType, target, jsonArgs := parseAction(content)
+
+		if actionType == "FINISHED" {
+			return target, nil
 		}
-		content = strings.TrimSpace(content)
-		// Flexible Parsing: Search for the first occurrence of EXECUTE: or FINISHED:
-		executeIndex := strings.Index(content, "EXECUTE:")
-		finishedIndex := strings.Index(content, "FINISHED:")
 
-		// Prioritize the command that appears first in the string
-		if finishedIndex != -1 && (executeIndex == -1 || finishedIndex < executeIndex) {
-			// The rest of the string is the result
-			return strings.TrimSpace(content[finishedIndex+9:]), nil
-		}
-		
-		if executeIndex != -1 {
-			actionStr := content[executeIndex+8:]
-			
-			// Isolate the command line
-			if lineEnd := strings.Index(actionStr, "\n"); lineEnd != -1 {
-				actionStr = actionStr[:lineEnd]
-			}
-			actionStr = strings.TrimSpace(actionStr)
-
-			parts := strings.SplitN(actionStr, " ", 2)
-			toolName := parts[0]
-			jsonArgs := "{}"
-			if len(parts) > 1 {
-				jsonArgs = parts[1]
-			}
-
-			toolResult, err := l.executeTool(ctx, toolName, jsonArgs)
+		if actionType == "EXECUTE" {
+			toolResult, err := l.executeTool(ctx, target, jsonArgs)
 			if err != nil {
 				errorReport, _ := json.Marshal(map[string]any{
-					"tool":          toolName,
+					"tool":          target,
 					"args":          jsonArgs,
 					"error":         err.Error(),
-					"stdout_stderr": toolResult, // Result might contain partial output
+					"stdout_stderr": toolResult,
 				})
 				currentPrompt = fmt.Sprintf("TOOL_ERROR: %s", string(errorReport))
 			} else {
 				currentPrompt = fmt.Sprintf("TOOL_OUTPUT: %s", toolResult)
 			}
+			continue
+		}
+
+		if actionType == "UNKNOWN" {
+			currentPrompt = "TOOL_ERROR: Invalid response format. You MUST respond with either 'EXECUTE: [toolName] [JSON_args]' or 'FINISHED: [final_response]'."
 			continue
 		}
 	}
@@ -207,4 +188,136 @@ func (l *AgentLoop) executeTool(ctx context.Context, toolName string, jsonArgs s
 	default:
 		return "", fmt.Errorf("unknown tool: %s", toolName)
 	}
+}
+
+// parseAction parses a response string to extract action type ("EXECUTE", "FINISHED", "UNKNOWN"),
+// the target (toolName or finished result), and jsonArgs.
+func parseAction(content string) (actionType string, target string, jsonArgs string) {
+	// Clean Thinking
+	if idx := strings.Index(content, "</think>"); idx != -1 {
+		content = content[idx+8:]
+	}
+	content = strings.TrimSpace(content)
+
+	// Search for the first occurrence of EXECUTE: or FINISHED:
+	executeIndex := strings.Index(content, "EXECUTE:")
+	finishedIndex := strings.Index(content, "FINISHED:")
+
+	// Prioritize the command that appears first in the string
+	if finishedIndex != -1 && (executeIndex == -1 || finishedIndex < executeIndex) {
+		result := strings.TrimSpace(content[finishedIndex+9:])
+		result = stripMarkdown(result)
+		return "FINISHED", result, ""
+	}
+
+	if executeIndex != -1 {
+		actionStr := content[executeIndex+8:]
+		actionStr = strings.TrimSpace(actionStr)
+
+		// The tool name is the first word.
+		var toolName string
+		var rest string
+
+		firstWS := strings.IndexFunc(actionStr, func(r rune) bool {
+			return r == ' ' || r == '\n' || r == '\t' || r == '\r'
+		})
+
+		if firstWS == -1 {
+			toolName = actionStr
+			rest = ""
+		} else {
+			toolName = actionStr[:firstWS]
+			rest = actionStr[firstWS:]
+		}
+
+		toolName = strings.TrimSpace(toolName)
+		rest = strings.TrimSpace(rest)
+
+		// Extract any JSON from the remaining text
+		extractedArgs, _ := extractJSON(rest)
+		extractedArgs = stripMarkdown(extractedArgs)
+		if extractedArgs == "" || (!strings.HasPrefix(extractedArgs, "{") && !strings.HasPrefix(extractedArgs, "[")) {
+			extractedArgs = "{}"
+		}
+
+		return "EXECUTE", toolName, extractedArgs
+	}
+
+	return "UNKNOWN", "", ""
+}
+
+// stripMarkdown removes backticks and markdown code blocks formatting.
+func stripMarkdown(s string) string {
+	s = strings.TrimSpace(s)
+	if strings.HasPrefix(s, "```") {
+		firstLineEnd := strings.Index(s, "\n")
+		if firstLineEnd != -1 {
+			s = s[firstLineEnd+1:]
+		} else {
+			s = strings.TrimPrefix(s, "```")
+		}
+		if strings.HasSuffix(s, "```") {
+			s = strings.TrimSuffix(s, "```")
+		}
+		s = strings.TrimSpace(s)
+	}
+	if strings.HasPrefix(s, "`") && strings.HasSuffix(s, "`") {
+		s = strings.TrimPrefix(s, "`")
+		s = strings.TrimSuffix(s, "`")
+		s = strings.TrimSpace(s)
+	}
+	return s
+}
+
+// extractJSON searches for the first JSON object or array in the string and returns it,
+// along with any remaining text. If no JSON is found, it returns the trimmed string and "".
+func extractJSON(s string) (string, string) {
+	s = strings.TrimSpace(s)
+	startIdx := strings.IndexAny(s, "{[")
+	if startIdx == -1 {
+		return s, ""
+	}
+
+	opener := s[startIdx]
+	var closer byte
+	if opener == '{' {
+		closer = '}'
+	} else {
+		closer = ']'
+	}
+
+	depth := 0
+	inString := false
+	isEscaped := false
+
+	for i := startIdx; i < len(s); i++ {
+		char := s[i]
+
+		if inString {
+			if isEscaped {
+				isEscaped = false
+			} else if char == '\\' {
+				isEscaped = true
+			} else if char == '"' {
+				inString = false
+			}
+			continue
+		}
+
+		if char == '"' {
+			inString = true
+			continue
+		}
+
+		if char == opener {
+			depth++
+		} else if char == closer {
+			depth--
+			if depth == 0 {
+				return s[startIdx : i+1], s[i+1:]
+			}
+		}
+	}
+
+	return s[startIdx:], ""
 }
